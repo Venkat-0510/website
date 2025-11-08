@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Editor - PDF Tools</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/editor" class="active">Editor</a></li>
+                <li><a href="/convert">Convert</a></li>
+                <li><a href="/pages">Pages</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Editor Container -->
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>PDF Editor</h1>
+            <p>Edit, merge, split, and compress your PDF files</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="editor-tabs" style="flex-wrap: wrap;">
+            <button class="tab-button active" data-tab="edit">Edit PDF</button>
+            <button class="tab-button" data-tab="merge">Merge PDFs</button>
+            <button class="tab-button" data-tab="split">Split PDF</button>
+            <button class="tab-button" data-tab="compress">Compress PDF</button>
+            <button class="tab-button" data-tab="rotate">Rotate PDF</button>
+            <button class="tab-button" data-tab="watermark">Watermark</button>
+            <button class="tab-button" data-tab="page-numbers">Page Numbers</button>
+            <button class="tab-button" data-tab="add-image">Add Image</button>
+        </div>
+
+        <!-- Edit PDF Tab -->
+        <div class="tab-content active" data-tab="edit">
+            <div class="editor-card">
+                <h2>Edit PDF - Add Text</h2>
+                <form id="edit-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="text">Text to Add</label>
+                        <textarea id="text" name="text" rows="3" placeholder="Enter text to add to PDF" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="x">X Position</label>
+                            <input type="number" id="x" name="x" value="50" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="y">Y Position</label>
+                            <input type="number" id="y" name="y" value="50" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="fontSize">Font Size</label>
+                            <input type="number" id="fontSize" name="fontSize" value="12" min="8" max="72">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="font">Font Family</label>
+                            <select id="font" name="font">
+                                <option value="Helvetica">Helvetica</option>
+                                <option value="TimesRoman">Times Roman</option>
+                                <option value="Courier">Courier</option>
+                            </select>
+                        </div>
+                        <div class="form-group color-picker-group">
+                            <label for="color">Text Color</label>
+                            <input type="color" id="color" name="color" value="#000000" class="color-picker">
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save & Download
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Merge PDFs Tab -->
+        <div class="tab-content" data-tab="merge">
+            <div class="editor-card">
+                <h2>Merge Multiple PDFs</h2>
+                <form id="merge-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-compress"></i>
+                        </div>
+                        <p class="upload-text">Select multiple PDF files to merge</p>
+                        <input type="file" accept=".pdf" multiple required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-compress"></i> Merge PDFs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Split PDF Tab -->
+        <div class="tab-content" data-tab="split">
+            <div class="editor-card">
+                <h2>Split PDF into Pages</h2>
+                <form id="split-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-cut"></i> Split PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Compress PDF Tab -->
+        <div class="tab-content" data-tab="compress">
+            <div class="editor-card">
+                <h2>Compress PDF</h2>
+                <form id="compress-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-compress-alt"></i> Compress PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rotate PDF Tab -->
+        <div class="tab-content" data-tab="rotate">
+            <div class="editor-card">
+                <h2>Rotate PDF</h2>
+                <form id="rotate-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rotate-angle">Rotation Angle</label>
+                        <select id="rotate-angle" name="angle">
+                            <option value="90">90° Clockwise</option>
+                            <option value="180">180°</option>
+                            <option value="-90">90° Counter-clockwise</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> Rotate PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Watermark Tab -->
+        <div class="tab-content" data-tab="watermark">
+            <div class="editor-card">
+                <h2>Add Watermark to PDF</h2>
+                <form id="watermark-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watermark-text">Watermark Text</label>
+                        <input type="text" id="watermark-text" name="watermark" value="CONFIDENTIAL" placeholder="Enter watermark text">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-tint"></i> Add Watermark
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page Numbers Tab -->
+        <div class="tab-content" data-tab="page-numbers">
+            <div class="editor-card">
+                <h2>Add Page Numbers to PDF</h2>
+                <form id="page-numbers-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-hashtag"></i> Add Page Numbers
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Image Tab -->
+        <div class="tab-content" data-tab="add-image">
+            <div class="editor-card">
+                <h2>Add Image to PDF</h2>
+                <form id="add-image-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" name="pdf" accept=".pdf" required>
+                    </div>
+
+                    <div class="upload-area" style="margin-top: 1rem;">
+                        <div class="upload-icon"><i class="fas fa-image"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop image file</p>
+                        <input type="file" name="image" accept="image/*" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-image"></i> Add Image to PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Make API functions globally available
+        window.editPDF = editPDF;
+        window.mergePDFs = mergePDFs;
+        window.splitPDF = splitPDF;
+        window.compressPDF = compressPDF;
+        window.downloadFile = downloadFile;
+        window.showAlert = showAlert;
+        window.showLoading = showLoading;
+        window.hideLoading = hideLoading;
+    </script>
+    <script src="../js/editor.js"></script>
+    <script>
+        // Add compress PDF functionality
+        document.getElementById('compress-pdf-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select a PDF file first', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const blob = await compressPDF(fileInput.files[0]);
+                downloadFile(blob, `compressed-${fileInput.files[0].name}`);
+                showAlert('PDF compressed successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Rotate PDF
+        document.getElementById('rotate-pdf-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const angle = parseInt(e.target.querySelector('#rotate-angle').value);
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('angle', angle);
+
+                const response = await fetch('http://localhost:5000/api/pdf/rotate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to rotate PDF');
+                const blob = await response.blob();
+                downloadFile(blob, `rotated-${fileInput.files[0].name}`);
+                showAlert('PDF rotated successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Add watermark
+        document.getElementById('watermark-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const watermark = e.target.querySelector('#watermark-text').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('watermark', watermark);
+
+                const response = await fetch('http://localhost:5000/api/pdf/add-watermark', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to add watermark');
+                const blob = await response.blob();
+                downloadFile(blob, `watermarked-${fileInput.files[0].name}`);
+                showAlert('Watermark added successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Add page numbers
+        document.getElementById('page-numbers-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+
+                const response = await fetch('http://localhost:5000/api/pdf/add-page-numbers', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to add page numbers');
+                const blob = await response.blob();
+                downloadFile(blob, `numbered-${fileInput.files[0].name}`);
+                showAlert('Page numbers added successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Add image to PDF
+        document.getElementById('add-image-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pdfInput = e.target.querySelector('input[name="pdf"]');
+            const imageInput = e.target.querySelector('input[name="image"]');
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', pdfInput.files[0]);
+                formData.append('image', imageInput.files[0]);
+
+                const response = await fetch('http://localhost:5000/api/pdf/add-image', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to add image');
+                const blob = await response.blob();
+                downloadFile(blob, `with-image-${pdfInput.files[0].name}`);
+                showAlert('Image added successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+    </script>
+</body>
+</html>
+

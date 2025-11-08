@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert - PDF Tools</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/editor">Editor</a></li>
+                <li><a href="/convert" class="active">Convert</a></li>
+                <li><a href="/pages">Pages</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>Convert PDF</h1>
+            <p>Convert PDFs to various formats and vice versa</p>
+        </div>
+
+        <div class="editor-tabs">
+            <button class="tab-button active" data-tab="pdf-to">PDF to...</button>
+            <button class="tab-button" data-tab="to-pdf">...to PDF</button>
+        </div>
+
+        <!-- PDF to Other Formats -->
+        <div class="tab-content active" data-tab="pdf-to">
+            <div class="editor-card">
+                <h2>Convert PDF to Other Formats</h2>
+                <form id="pdf-to-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="output-format">Convert To</label>
+                        <select id="output-format" name="format" required>
+                            <option value="jpg">JPG / JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="txt">TXT (Text)</option>
+                            <option value="word">Word (DOCX)</option>
+                            <option value="csv">CSV</option>
+                            <option value="ppt">PowerPoint (PPTX)</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-exchange-alt"></i> Convert
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Other Formats to PDF -->
+        <div class="tab-content" data-tab="to-pdf">
+            <div class="editor-card">
+                <h2>Convert Documents to PDF</h2>
+                <form id="to-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop file</p>
+                        <input type="file" accept=".doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-format">File Type</label>
+                        <select id="input-format" name="format" required>
+                            <option value="word">Word (DOC/DOCX)</option>
+                            <option value="ppt">PowerPoint (PPT/PPTX)</option>
+                            <option value="excel">Excel (XLS/XLSX)</option>
+                            <option value="txt">Text (TXT)</option>
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> Convert to PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.tab-content[data-tab="${tab}"]`).classList.add('active');
+            });
+        });
+
+        // File upload handling
+        document.querySelectorAll('.upload-area').forEach(area => {
+            const input = area.querySelector('input[type="file"]');
+            area.addEventListener('click', () => input.click());
+            area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('dragover'); });
+            area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    area.querySelector('.upload-text').textContent = `File selected: ${e.dataTransfer.files[0].name}`;
+                }
+            });
+            input.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    area.querySelector('.upload-text').textContent = `File selected: ${e.target.files[0].name}`;
+                }
+            });
+        });
+
+        // PDF to other formats
+        document.getElementById('pdf-to-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const format = e.target.querySelector('#output-format').value;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select a PDF file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('format', format);
+
+                const response = await fetch('http://localhost:5000/api/pdf/convert', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Conversion failed');
+                }
+
+                const blob = await response.blob();
+                const ext = format === 'word' ? 'docx' : format === 'ppt' ? 'pptx' : format;
+                downloadFile(blob, `converted.${ext}`);
+                showAlert('File converted successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Other formats to PDF
+        document.getElementById('to-pdf-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const format = e.target.querySelector('#input-format').value;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select a file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                formData.append('format', format);
+
+                const response = await fetch('http://localhost:5000/api/convert/to-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Conversion failed');
+                }
+
+                const blob = await response.blob();
+                downloadFile(blob, 'converted.pdf');
+                showAlert('File converted to PDF successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+    </script>
+</body>
+</html>
+

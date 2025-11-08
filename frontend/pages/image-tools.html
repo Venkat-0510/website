@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Tools - PDF Tools</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/editor">Editor</a></li>
+                <li><a href="/image-tools" class="active">Image Tools</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Editor Container -->
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>Image Tools</h1>
+            <p>Convert, resize, and optimize your images</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="editor-tabs">
+            <button class="tab-button active" data-tab="convert">Convert Format</button>
+            <button class="tab-button" data-tab="resize">Resize Image</button>
+            <button class="tab-button" data-tab="to-pdf">Image to PDF</button>
+            <button class="tab-button" data-tab="compress">Compress Image</button>
+        </div>
+
+        <!-- Convert Format Tab -->
+        <div class="tab-content active" data-tab="convert">
+            <div class="editor-card">
+                <h2>Convert Image Format</h2>
+                <form id="convert-image-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop image file</p>
+                        <input type="file" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="output-format">Convert To</label>
+                        <select id="output-format" name="format" required>
+                            <option value="jpg">JPG / JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WEBP</option>
+                            <option value="gif">GIF</option>
+                            <option value="bmp">BMP</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-exchange-alt"></i> Convert Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resize Image Tab -->
+        <div class="tab-content" data-tab="resize">
+            <div class="editor-card">
+                <h2>Resize Image</h2>
+                <form id="resize-image-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop image file</p>
+                        <input type="file" accept="image/*" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="width">Width (px)</label>
+                            <input type="number" id="width" name="width" value="800" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (px)</label>
+                            <input type="number" id="height" name="height" value="600" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="maintain-aspect" name="maintainAspectRatio" checked>
+                            Maintain Aspect Ratio
+                        </label>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-expand-arrows-alt"></i> Resize Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Image to PDF Tab -->
+        <div class="tab-content" data-tab="to-pdf">
+            <div class="editor-card">
+                <h2>Convert Image to PDF</h2>
+                <form id="image-to-pdf-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop image file</p>
+                        <input type="file" accept="image/*" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> Convert to PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Compress Image Tab -->
+        <div class="tab-content" data-tab="compress">
+            <div class="editor-card">
+                <h2>Compress Image</h2>
+                <form id="compress-image-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop image file</p>
+                        <input type="file" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quality">Quality (1-100)</label>
+                        <input type="range" id="quality" name="quality" min="1" max="100" value="80">
+                        <span id="quality-value">80</span>%
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-compress-alt"></i> Compress Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Make API functions globally available
+        window.convertImageFormat = convertImageFormat;
+        window.resizeImage = resizeImage;
+        window.imageToPDF = imageToPDF;
+        window.compressImage = compressImage;
+        window.downloadFile = downloadFile;
+        window.showAlert = showAlert;
+        window.showLoading = showLoading;
+        window.hideLoading = hideLoading;
+    </script>
+    <script>
+        // Initialize tabs
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tabName);
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.toggle('active', content.dataset.tab === tabName);
+                });
+            });
+        });
+
+        // Initialize file uploads
+        document.querySelectorAll('.upload-area').forEach(area => {
+            const input = area.querySelector('input[type="file"]');
+            area.addEventListener('click', () => input.click());
+            
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('dragover');
+            });
+            
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('dragover');
+            });
+            
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    const event = new Event('change', { bubbles: true });
+                    input.dispatchEvent(event);
+                }
+            });
+
+            input.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    area.classList.add('has-file');
+                    area.querySelector('.upload-text').textContent = `File selected: ${e.target.files[0].name}`;
+                }
+            });
+        });
+
+        // Convert Format Form
+        document.getElementById('convert-image-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const format = e.target.querySelector('#output-format').value;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select an image file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const blob = await convertImageFormat(fileInput.files[0], format);
+                downloadFile(blob, `converted.${format}`);
+                showAlert('Image converted successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Resize Image Form
+        document.getElementById('resize-image-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const width = parseInt(e.target.querySelector('#width').value);
+            const height = parseInt(e.target.querySelector('#height').value);
+            const maintainAspect = e.target.querySelector('#maintain-aspect').checked;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select an image file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const blob = await resizeImage(fileInput.files[0], width, height, maintainAspect);
+                downloadFile(blob, `resized-${fileInput.files[0].name}`);
+                showAlert('Image resized successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Image to PDF Form
+        document.getElementById('image-to-pdf-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select an image file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const blob = await imageToPDF(fileInput.files[0]);
+                downloadFile(blob, 'converted.pdf');
+                showAlert('Image converted to PDF successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Compress Image Form
+        document.getElementById('compress-image-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const quality = parseInt(e.target.querySelector('#quality').value);
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert('Please select an image file', 'error');
+                return;
+            }
+
+            try {
+                showLoading(e.target);
+                const blob = await compressImage(fileInput.files[0], quality);
+                downloadFile(blob, `compressed-${fileInput.files[0].name}`);
+                showAlert('Image compressed successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Quality slider
+        document.getElementById('quality')?.addEventListener('input', (e) => {
+            document.getElementById('quality-value').textContent = e.target.value;
+        });
+    </script>
+</body>
+</html>
+

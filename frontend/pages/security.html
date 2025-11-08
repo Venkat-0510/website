@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security & eSign - PDF Tools</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/editor">Editor</a></li>
+                <li><a href="/convert">Convert</a></li>
+                <li><a href="/pages">Pages</a></li>
+                <li><a href="/security" class="active">Security</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>Security & eSigning</h1>
+            <p>Protect, sign, and share your PDF documents</p>
+        </div>
+
+        <div class="editor-tabs">
+            <button class="tab-button active" data-tab="protect">Protect PDF</button>
+            <button class="tab-button" data-tab="esign">eSign PDF</button>
+            <button class="tab-button" data-tab="unlock">Unlock PDF</button>
+        </div>
+
+        <!-- Protect PDF -->
+        <div class="tab-content active" data-tab="protect">
+            <div class="editor-card">
+                <h2>Protect PDF with Password</h2>
+                <form id="protect-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-password">User Password (to open)</label>
+                        <input type="password" id="user-password" name="userPassword" placeholder="Enter password">
+                        <small>Optional: Password required to open the PDF</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="owner-password">Owner Password (to edit)</label>
+                        <input type="password" id="owner-password" name="ownerPassword" placeholder="Enter password">
+                        <small>Optional: Password required to edit/print the PDF</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="restrictions" value="print"> Restrict Printing
+                        </label>
+                        <label>
+                            <input type="checkbox" name="restrictions" value="copy"> Restrict Copying
+                        </label>
+                        <label>
+                            <input type="checkbox" name="restrictions" value="modify"> Restrict Modifying
+                        </label>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-shield-alt"></i> Protect PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- eSign PDF -->
+        <div class="tab-content" data-tab="esign">
+            <div class="editor-card">
+                <h2>Add Electronic Signature</h2>
+                <form id="esign-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature-text">Signature Text</label>
+                        <input type="text" id="signature-text" name="signature" placeholder="Your name or signature text">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sign-x">X Position</label>
+                            <input type="number" id="sign-x" name="x" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="sign-y">Y Position</label>
+                            <input type="number" id="sign-y" name="y" value="50">
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-signature"></i> Add Signature
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Unlock PDF -->
+        <div class="tab-content" data-tab="unlock">
+            <div class="editor-card">
+                <h2>Unlock Protected PDF</h2>
+                <form id="unlock-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop protected PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unlock-password">PDF Password</label>
+                        <input type="password" id="unlock-password" name="password" placeholder="Enter PDF password" required>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-unlock"></i> Unlock PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.tab-content[data-tab="${tab}"]`).classList.add('active');
+            });
+        });
+
+        // File upload handling
+        document.querySelectorAll('.upload-area').forEach(area => {
+            const input = area.querySelector('input[type="file"]');
+            area.addEventListener('click', () => input.click());
+            area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('dragover'); });
+            area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    area.querySelector('.upload-text').textContent = `File selected: ${e.dataTransfer.files[0].name}`;
+                }
+            });
+        });
+
+        // Protect PDF
+        document.getElementById('protect-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const userPassword = e.target.querySelector('#user-password').value;
+            const ownerPassword = e.target.querySelector('#owner-password').value;
+            const restrictions = Array.from(e.target.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                if (userPassword) formData.append('userPassword', userPassword);
+                if (ownerPassword) formData.append('ownerPassword', ownerPassword);
+                restrictions.forEach(r => formData.append('restrictions', r));
+
+                const response = await fetch('http://localhost:5000/api/pdf/protect', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to protect PDF');
+                const blob = await response.blob();
+                downloadFile(blob, 'protected.pdf');
+                showAlert('PDF protected successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // eSign PDF
+        document.getElementById('esign-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const signature = e.target.querySelector('#signature-text').value;
+            const x = e.target.querySelector('#sign-x').value;
+            const y = e.target.querySelector('#sign-y').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('signature', signature);
+                formData.append('x', x);
+                formData.append('y', y);
+
+                const response = await fetch('http://localhost:5000/api/pdf/esign', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to add signature');
+                const blob = await response.blob();
+                downloadFile(blob, 'signed.pdf');
+                showAlert('Signature added successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Unlock PDF
+        document.getElementById('unlock-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const password = e.target.querySelector('#unlock-password').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('password', password);
+
+                const response = await fetch('http://localhost:5000/api/pdf/unlock', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to unlock PDF');
+                const blob = await response.blob();
+                downloadFile(blob, 'unlocked.pdf');
+                showAlert('PDF unlocked successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Management - PDF Tools</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/editor">Editor</a></li>
+                <li><a href="/convert">Convert</a></li>
+                <li><a href="/pages" class="active">Pages</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>Page Management</h1>
+            <p>Rearrange, extract, remove, and manage PDF pages</p>
+        </div>
+
+        <div class="editor-tabs">
+            <button class="tab-button active" data-tab="extract">Extract Pages</button>
+            <button class="tab-button" data-tab="remove">Remove Pages</button>
+            <button class="tab-button" data-tab="rearrange">Rearrange Pages</button>
+            <button class="tab-button" data-tab="resize">Resize Pages</button>
+        </div>
+
+        <!-- Extract Pages -->
+        <div class="tab-content active" data-tab="extract">
+            <div class="editor-card">
+                <h2>Extract Pages from PDF</h2>
+                <form id="extract-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extract-pages">Page Numbers (e.g., 1,3,5-7)</label>
+                        <input type="text" id="extract-pages" name="pages" placeholder="1,3,5-7" required>
+                        <small>Enter page numbers separated by commas, or ranges like 1-5</small>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-file-export"></i> Extract Pages
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Remove Pages -->
+        <div class="tab-content" data-tab="remove">
+            <div class="editor-card">
+                <h2>Remove Pages from PDF</h2>
+                <form id="remove-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="remove-pages">Page Numbers to Remove (e.g., 2,4,6-8)</label>
+                        <input type="text" id="remove-pages" name="pages" placeholder="2,4,6-8" required>
+                        <small>Enter page numbers to remove, separated by commas</small>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-trash"></i> Remove Pages
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rearrange Pages -->
+        <div class="tab-content" data-tab="rearrange">
+            <div class="editor-card">
+                <h2>Rearrange PDF Pages</h2>
+                <form id="rearrange-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="page-order">New Page Order (e.g., 3,1,2,5,4)</label>
+                        <input type="text" id="page-order" name="order" placeholder="3,1,2,5,4" required>
+                        <small>Enter the new order of pages separated by commas</small>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sort"></i> Rearrange Pages
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resize Pages -->
+        <div class="tab-content" data-tab="resize">
+            <div class="editor-card">
+                <h2>Resize PDF Pages</h2>
+                <form id="resize-pages-form" class="editor-form">
+                    <div class="upload-area">
+                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p class="upload-text">Click to upload or drag and drop PDF file</p>
+                        <input type="file" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="page-width">Width (mm)</label>
+                            <input type="number" id="page-width" name="width" value="210" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-height">Height (mm)</label>
+                            <input type="number" id="page-height" name="height" value="297" min="1">
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-expand-arrows-alt"></i> Resize Pages
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.tab-content[data-tab="${tab}"]`).classList.add('active');
+            });
+        });
+
+        // File upload handling
+        document.querySelectorAll('.upload-area').forEach(area => {
+            const input = area.querySelector('input[type="file"]');
+            area.addEventListener('click', () => input.click());
+            area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('dragover'); });
+            area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    area.querySelector('.upload-text').textContent = `File selected: ${e.dataTransfer.files[0].name}`;
+                }
+            });
+        });
+
+        // Extract pages
+        document.getElementById('extract-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const pages = e.target.querySelector('#extract-pages').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('pages', pages);
+
+                const response = await fetch('http://localhost:5000/api/pdf/extract-pages', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to extract pages');
+                const blob = await response.blob();
+                downloadFile(blob, 'extracted-pages.pdf');
+                showAlert('Pages extracted successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Remove pages
+        document.getElementById('remove-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const pages = e.target.querySelector('#remove-pages').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('pages', pages);
+
+                const response = await fetch('http://localhost:5000/api/pdf/remove-pages', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to remove pages');
+                const blob = await response.blob();
+                downloadFile(blob, 'removed-pages.pdf');
+                showAlert('Pages removed successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Rearrange pages
+        document.getElementById('rearrange-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const order = e.target.querySelector('#page-order').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('order', order);
+
+                const response = await fetch('http://localhost:5000/api/pdf/rearrange-pages', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to rearrange pages');
+                const blob = await response.blob();
+                downloadFile(blob, 'rearranged.pdf');
+                showAlert('Pages rearranged successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Resize pages
+        document.getElementById('resize-pages-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = e.target.querySelector('input[type="file"]');
+            const width = e.target.querySelector('#page-width').value;
+            const height = e.target.querySelector('#page-height').value;
+
+            try {
+                showLoading(e.target);
+                const formData = new FormData();
+                formData.append('pdf', fileInput.files[0]);
+                formData.append('width', width);
+                formData.append('height', height);
+
+                const response = await fetch('http://localhost:5000/api/pdf/resize-pages', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Failed to resize pages');
+                const blob = await response.blob();
+                downloadFile(blob, 'resized-pages.pdf');
+                showAlert('Pages resized successfully!', 'success');
+            } catch (error) {
+                showAlert(error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+    </script>
+</body>
+</html>
+

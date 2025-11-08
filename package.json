@@ -1,0 +1,23 @@
+{
+  "name": "pdf-tools-website",
+  "version": "1.0.0",
+  "description": "All-in-One PDF and Image Utility Website",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "dev": "cd backend && nodemon server.js",
+    "install-all": "cd backend && npm install"
+  },
+  "keywords": [
+    "pdf",
+    "image",
+    "converter",
+    "tools",
+    "utility",
+    "nodejs",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Tools - Solve all your PDF problems</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/editor">Editor</a></li>
+                <li><a href="/convert">Convert</a></li>
+                <li><a href="/pages">Pages</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Solve all your PDF problems</h1>
+            <p class="hero-subtitle">Edit, convert, merge, and optimize your documents with ease</p>
+        </div>
+    </section>
+
+    <!-- File Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="main-upload-area" id="mainUploadArea">
+                <input type="file" id="mainFileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif" style="display: none;">
+                <div class="upload-content">
+                    <div class="upload-icon-large">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2 class="upload-title">Upload Your Files</h2>
+                    <p class="upload-subtitle">Drag and drop your files or folders here, or click to browse</p>
+                    <p class="upload-hint">Supports PDF, Word, Excel, PowerPoint, Images and more</p>
+                    <div class="uploaded-files" id="uploadedFiles"></div>
+                    <div class="upload-actions">
+                        <button class="btn btn-primary btn-edit" id="editButton">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Tools Section (Hidden by default) -->
+    <section class="edit-tools-section" id="editToolsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Choose an Edit Tool</h2>
+            <div class="tools-grid">
+                <div class="tool-card" data-tool-url="/editor?tool=compress">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-compress"></i>
+                    </div>
+                    <h3>Compress PDF</h3>
+                    <p>Reduce PDF file size</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=edit">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Edit PDF</h3>
+                    <p>Edit text and content</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=merge">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </div>
+                    <h3>Merge PDF</h3>
+                    <p>Combine multiple PDFs</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=split">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Split PDF</h3>
+                    <p>Split PDF into multiple files</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=rotate">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h3>Rotate PDF</h3>
+                    <p>Rotate PDF pages</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=fill">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Fill PDF Form</h3>
+                    <p>Fill out PDF forms</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=add-watermark">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Add Watermark</h3>
+                    <p>Add watermark to PDF</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=remove-watermark">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-eraser"></i>
+                    </div>
+                    <h3>Remove Watermark</h3>
+                    <p>Remove watermark from PDF</p>
+                </div>
+                <div class="tool-card" data-tool-url="/editor?tool=page-numbers">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h3>Add Page Numbers</h3>
+                    <p>Add page numbers to PDF</p>
+                </div>
+                <div class="tool-card" data-tool-url="/convert?tool=pdf-to-word">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <h3>PDF to Word</h3>
+                    <p>Convert PDF to Word</p>
+                </div>
+                <div class="tool-card" data-tool-url="/convert?tool=word-to-pdf">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <h3>Word to PDF</h3>
+                    <p>Convert Word to PDF</p>
+                </div>
+                <div class="tool-card" data-tool-url="/security?tool=protect">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Protect PDF</h3>
+                    <p>Password protect PDF</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Tools by Category -->
+    <section class="tools-section" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">All Tools</h2>
+            <div class="tools-categories">
+                <!-- Compression & Conversion -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #0ea5e9;">Compression & Conversion</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=compress'">
+                            <i class="fas fa-compress" style="color: #0ea5e9;"></i>
+                            <span>Compress PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert'">
+                            <i class="fas fa-exchange-alt" style="color: #0ea5e9;"></i>
+                            <span>Convert PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=ocr'">
+                            <i class="fas fa-search" style="color: #0ea5e9;"></i>
+                            <span>OCR PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=edit-scanned'">
+                            <i class="fas fa-pencil-alt" style="color: #0ea5e9;"></i>
+                            <span>Edit scanned PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/pages?tool=resize-pages'">
+                            <i class="fas fa-expand-arrows-alt" style="color: #0ea5e9;"></i>
+                            <span>Resize pages</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page Management -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #ef4444;">Page Management</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=split'">
+                            <i class="fas fa-cut" style="color: #ef4444;"></i>
+                            <span>Split PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=merge'">
+                            <i class="fas fa-compress-arrows-alt" style="color: #ef4444;"></i>
+                            <span>Merge PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/pages?tool=rearrange'">
+                            <i class="fas fa-sort" style="color: #ef4444;"></i>
+                            <span>Rearrange pages</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/pages?tool=extract'">
+                            <i class="fas fa-file-export" style="color: #ef4444;"></i>
+                            <span>Extract Pages</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/pages?tool=remove'">
+                            <i class="fas fa-trash" style="color: #ef4444;"></i>
+                            <span>Remove pages</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=batch-merge'">
+                            <i class="fas fa-layer-group" style="color: #ef4444;"></i>
+                            <span>Batch merge</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=split-large'">
+                            <i class="fas fa-scissors" style="color: #ef4444;"></i>
+                            <span>Split large PDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion & Export -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #f59e0b;">Conversion & Export</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-word'">
+                            <i class="fas fa-file-word" style="color: #f59e0b;"></i>
+                            <span>PDF to Word</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-csv'">
+                            <i class="fas fa-file-csv" style="color: #f59e0b;"></i>
+                            <span>PDF to CSV</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-ppt'">
+                            <i class="fas fa-file-powerpoint" style="color: #f59e0b;"></i>
+                            <span>PDF to PPT</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-jpg'">
+                            <i class="fas fa-file-image" style="color: #f59e0b;"></i>
+                            <span>PDF to JPG</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-png'">
+                            <i class="fas fa-file-image" style="color: #f59e0b;"></i>
+                            <span>PDF to PNG</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-url'">
+                            <i class="fas fa-link" style="color: #f59e0b;"></i>
+                            <span>PDF to URL</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=pdf-to-txt'">
+                            <i class="fas fa-file-alt" style="color: #f59e0b;"></i>
+                            <span>PDF to TXT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import & Conversion -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #06b6d4;">Import & Conversion</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=word-to-pdf'">
+                            <i class="fas fa-file-word" style="color: #06b6d4;"></i>
+                            <span>Word to PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=ppt-to-pdf'">
+                            <i class="fas fa-file-powerpoint" style="color: #06b6d4;"></i>
+                            <span>PPT to PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/convert?tool=excel-to-pdf'">
+                            <i class="fas fa-file-excel" style="color: #06b6d4;"></i>
+                            <span>Excel to PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/image-tools?tool=image-to-pdf'">
+                            <i class="fas fa-image" style="color: #06b6d4;"></i>
+                            <span>JPG to PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/image-tools?tool=image-to-pdf'">
+                            <i class="fas fa-image" style="color: #06b6d4;"></i>
+                            <span>PNG to PDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Editing -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #10b981;">PDF Editing</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/pages?tool=delete'">
+                            <i class="fas fa-trash" style="color: #10b981;"></i>
+                            <span>Delete pages</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=fill'">
+                            <i class="fas fa-edit" style="color: #10b981;"></i>
+                            <span>Fill out PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=rotate'">
+                            <i class="fas fa-redo" style="color: #10b981;"></i>
+                            <span>Rotate PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=fill-form'">
+                            <i class="fas fa-file-alt" style="color: #10b981;"></i>
+                            <span>Fill out PDF form</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=page-numbers'">
+                            <i class="fas fa-hashtag" style="color: #10b981;"></i>
+                            <span>Add page numbers</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=remove-watermark'">
+                            <i class="fas fa-eraser" style="color: #10b981;"></i>
+                            <span>Remove watermark</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=add-watermark'">
+                            <i class="fas fa-tint" style="color: #10b981;"></i>
+                            <span>Add watermark</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=annotate'">
+                            <i class="fas fa-book-open" style="color: #10b981;"></i>
+                            <span>Annotate PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=add-image'">
+                            <i class="fas fa-image" style="color: #10b981;"></i>
+                            <span>Add image to PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/editor?tool=insert-table'">
+                            <i class="fas fa-table" style="color: #10b981;"></i>
+                            <span>Insert table</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eSigning & Security -->
+                <div class="category-column">
+                    <h3 class="category-title" style="color: #0ea5e9;">eSigning & Security</h3>
+                    <div class="category-tools">
+                        <div class="category-tool" onclick="window.location.href='/security?tool=esign'">
+                            <i class="fas fa-signature" style="color: #0ea5e9;"></i>
+                            <span>eSign PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/security?tool=protect'">
+                            <i class="fas fa-shield-alt" style="color: #0ea5e9;"></i>
+                            <span>Protect PDF</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/security?tool=send-sign'">
+                            <i class="fas fa-paper-plane" style="color: #0ea5e9;"></i>
+                            <span>Send to sign</span>
+                        </div>
+                        <div class="category-tool" onclick="window.location.href='/security?tool=share'">
+                            <i class="fas fa-share-alt" style="color: #0ea5e9;"></i>
+                            <span>Share PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose PDF Tools?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure & Private</h3>
+                    <p>Your files are processed securely and deleted after conversion</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Fast Processing</h3>
+                    <p>Quick and efficient file processing with modern technology</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Works Everywhere</h3>
+                    <p>Fully responsive design works on all devices</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>100% Free</h3>
+                    <p>All tools are completely free to use</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PDF Tools. All rights reserved.</p>
+            <p>Built with ❤️ using Node.js, Express, and modern web technologies</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
