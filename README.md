@@ -194,4 +194,3 @@ For issues, questions, or suggestions, please open an issue on the repository.
 ---
 
 **Built with ❤️ using Node.js, Express, and modern web technologies**
-
